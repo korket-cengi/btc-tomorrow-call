@@ -2,10 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const MIN_CALL_LENGTH = 1;
+const MAX_CALL_LENGTH = 400;
+
 function assertCallLength(call: string): void {
   const len = [...call].length;
-  if (len < 1 || len > 400) {
-    throw new Error(`call must be 1 to 400 characters (code points), got ${len}`);
+  if (len < MIN_CALL_LENGTH || len > MAX_CALL_LENGTH) {
+    throw new Error(`call must be ${MIN_CALL_LENGTH} to ${MAX_CALL_LENGTH} characters (code points), got ${len}`);
   }
 }
 
